@@ -21,25 +21,22 @@ def databaseInsert(url, name, price, avgDailySold, setName):
     cursor.execute("SELECT basePrice FROM cards WHERE url = ?", (url,))
     row = cursor.fetchone()
 
-    newBase = price
-
     if row is not None:
         #existing card
         newBase = row[0] if row[0] else price  # keep the existing baseline
         pctChange = (price - newBase) / newBase * 100 if newBase else 0
         if abs(pctChange) >= PRICE_THRESHOLD:
-            print("Price Change")
-            newBase = price
-        else:
-            print("Price Goes down")
+            direction = "increase" if pctChange > 0 else "decrease"
+            print(f"Price {direction}: {pctChange:+.1f}%")
             newBase = price
     else:
         #non-existing card
+        newBase = price
         cursor.execute("SELECT COUNT(*) FROM cards")
         if cursor.fetchone()[0] >= MAX_CARDS:
             cursor.execute("SELECT url FROM cards ORDER BY avgSold")
-            row = cursor.fetchone()
-            cursor.execute("DELETE FROM cards WHERE url = ?", row[0])
+            lowest = cursor.fetchone()
+            cursor.execute("DELETE FROM cards WHERE url = ?", (lowest[0],))
 
     cursor.execute(
                 """
@@ -52,7 +49,7 @@ def databaseInsert(url, name, price, avgDailySold, setName):
                 avgSold = excluded.avgSold,
                 setName = excluded.setName
                 """,
-                (url, name, price, avgDailySold, setName)
+                (url, name, price, newBase, avgDailySold, setName)
             )
     conn.commit()
     conn.close()
