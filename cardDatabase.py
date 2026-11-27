@@ -1,4 +1,5 @@
 import sqlite3
+import discordIntegration as di
 
 def databaseInsert(url, name, price, avgDailySold, setName):
 
