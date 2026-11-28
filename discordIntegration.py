@@ -8,6 +8,3 @@ def send_discord(message: str):
         r.raise_for_status()
     except requests.RequestException as e:
         print(f"Discord alert failed: {e}")  # don't let this crash the scraper
-
-
-send_discord("this is a test")
