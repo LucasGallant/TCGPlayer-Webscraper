@@ -1,6 +1,6 @@
 import cardDatabase
 from selenium import webdriver 
-from selenium.common import NoSuchElementException
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -37,13 +37,13 @@ def scrapeCardUrl(url, driver):
 
     # exception if no element was found for any of them
     # NEEDS TO BE CHANGED TO CHECK INDIVIDUAL
-    except NoSuchElementException:
+    except TimeoutException:
         print(f"{RED}Didnt find for: {url}{RESET}")
     else:
         if price:
             price = price.text
             price = parsePrice(price)
-            if price is None:
+            if price is None:   
                 print(f"{YELLOW}No price for {url}, skipping{RESET}")
                 return
         cardDatabase.databaseInsert(url, name.text, price, avgDailySold.text, setName.text)
