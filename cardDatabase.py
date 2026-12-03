@@ -28,7 +28,7 @@ def databaseInsert(url, name, price, avgDailySold, setName):
         pctChange = (price - newBase) / newBase * 100 if newBase else 0
         if abs(pctChange) >= PRICE_THRESHOLD:
             direction = "increase" if pctChange > 0 else "decrease"
-            di.send_discord(f"Price {direction}: {pctChange:+.1f}% URL:{url}")
+            di.sendDiscord(f"Price {direction}: {pctChange:+.1f}% URL:{url}")
             newBase = price
     else:
         #non-existing card

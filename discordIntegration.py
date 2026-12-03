@@ -1,10 +1,17 @@
-import os, requests
+import requests
+import os
+from dotenv import load_dotenv
 
-WEBHOOK_URL = "https://discord.com/api/webhooks/1575982421311226048/m6LNtss_FfJlbCPxwHmEP09FkBZ6QYVFkbUjooSVz53o-eJUfmN8BjcMsOC9T4TCKjGD"
+load_dotenv()
 
-def send_discord(message: str):
+WEBHOOK_URL = os.getenv("WEBHOOK_URL")
+
+def sendDiscord(message: str):
     try:
         r = requests.post(WEBHOOK_URL, json={"content": message}, timeout=10)
         r.raise_for_status()
     except requests.RequestException as e:
         print(f"Discord alert failed: {e}")  # don't let this crash the scraper
+
+
+sendDiscord("test")
