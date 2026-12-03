@@ -6,9 +6,9 @@ pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 running = True
 
-imagePath = os.path.join("assets", "80181649.jpg")
+imagePath = os.path.join("card.jpg")
 image = pygame.image.load(imagePath)
-image = pygame.transform.rotozoom(image, 0, 0.5)
+# image = pygame.transform.rotozoom(image, 0, 0.5)
 
 while running:
     # poll for events
