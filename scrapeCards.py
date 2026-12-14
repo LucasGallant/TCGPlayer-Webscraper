@@ -10,8 +10,8 @@ YELLOW = '\033[93m'
 RESET = '\033[0m'
 
 nameXPATH = "/html/body/div[3]/div/div/section[2]/section/div[2]/div[2]/div[1]/h1"
-priceXPATH = "/html/body/div[3]/div/div/section[2]/section/div[2]/div[2]/section[3]/div/div[1]/div[2]/section/div/table/tr[1]/td[2]"
-avgDailySoldXPATH = "/html/body/div[3]/div/div/section[2]/section/div[2]/div[2]/section[3]/div/div[1]/div[3]/section/table/tr[2]/td[4]"
+priceXPATH = "/html/body/div[3]/div/div/section[2]/section/div[2]/div[2]/section[3]/div/div[1]/div[1]/section/div/table/tr[1]/td[2]"
+avgDailySoldXPATH = "/html/body/div[3]/div/div/section[2]/section/div[2]/div[2]/section[3]/div/div[1]/div[2]/section/table/tr[2]/td[4]"
 setNameXPATH = "/html/body/div[3]/div/div/section[2]/section/div[2]/div[2]/div[1]/div/div/div/a/span"
 
 #so it doesnt open a visable window
